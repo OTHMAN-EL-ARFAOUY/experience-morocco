@@ -1,0 +1,39 @@
+/* Core additions: premium CTAs, modal, sticky CTA, mobile optimizations */
+:root{--accent:#b22222;--gold:#d4a017;--muted:#6b6b6b}
+body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+
+/* Hero CTAs */
+.hero-ctas{margin-top:18px;display:flex;gap:12px}
+.cta-primary{background:var(--accent);color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+.cta-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.7);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+
+/* Quick-design modal */
+.modal{position:fixed;inset:0;display:none !important;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:9999}
+.modal[aria-hidden="false"]{display:flex !important}
+.modal-inner{background:#fff;padding:24px;border-radius:12px;max-width:440px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative}
+.modal-close{background:none;border:0;font-size:28px;position:absolute;right:12px;top:8px;cursor:pointer;color:#999;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{color:#333}
+.modal h3{margin-top:0;margin-bottom:10px;font-size:1.4rem;color:#222}
+.quick-form input, .quick-form textarea{width:100%;padding:11px 12px;margin:10px 0;border:1px solid #ddd;border-radius:6px;font-family:inherit;font-size:0.95rem}
+.quick-form input:focus, .quick-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,34,34,0.15)}
+.quick-form textarea{min-height:100px;resize:vertical}
+.quick-form .btn{display:block;width:100%;padding:12px 16px;border-radius:8px;background:var(--accent);color:#fff;border:0;cursor:pointer;font-weight:700;margin-top:14px;font-size:0.95rem}
+.quick-form .btn:hover{background:rgba(178,34,34,0.9)}
+.quick-form .btn:active{transform:scale(0.98)}
+#formStatus{margin-top:12px;font-size:0.9rem;color:#22ab22;display:none;font-weight:600}
+.muted{color:var(--muted);font-size:0.85rem}
+
+/* Sticky CTA (mobile) */
+.sticky-cta{position:fixed;left:10px;right:10px;bottom:12px;display:flex !important;gap:10px;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.98);padding:10px 12px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.15);z-index:9998}
+.sticky-btn{flex:1;background:var(--accent);color:#fff;padding:11px 14px;border-radius:8px;border:0;font-weight:700;cursor:pointer;font-size:0.9rem;text-align:center}
+.sticky-btn:active{opacity:0.9;transform:scale(0.98)}
+.sticky-link{color:var(--accent);font-weight:700;text-decoration:none;padding:8px 10px;font-size:0.85rem}
+
+@media(min-width:900px){.sticky-cta{display:none !important}}
+
+/* Small adjustments to hero CTA contrast on dark video */
+.hero-wrapper .cta-primary{background:rgba(178,34,34,0.95)}
+.hero-wrapper .cta-secondary{border-color:rgba(255,255,255,0.5)}
+
+/* Accessibility focus */
+a:focus, button:focus, input:focus, textarea:focus{outline:3px solid rgba(212,160,23,0.25);outline-offset:2px}
